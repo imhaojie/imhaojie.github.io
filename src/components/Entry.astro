@@ -7,13 +7,14 @@ type Props = {
   href?: string;
   authors?: string[];
   venue?: string;
+  arxivId?: string;
   summary?: string;
   links?: EntryLink[];
   image?: { src: string; alt: string; thumb?: string };
   placeholder?: string;
 };
 
-const { title, href, authors, venue, summary, links, image, placeholder } =
+const { title, href, authors, venue, arxivId, summary, links, image, placeholder } =
   Astro.props;
 
 const fallback = placeholder ?? title.split(":")[0];
@@ -38,16 +39,22 @@ const fallback = placeholder ?? title.split(":")[0];
     {
       authors && authors.length > 0 && (
         <p class="entry__authors">
-          {authors.map((author, index) => (
-            <>
-              {index > 0 && ", "}
-              {author.replace(/[*†]+$/, "") === site.name ? <strong>{author}</strong> : author}
-            </>
-          ))}
+          {authors.map((author, index) => {
+            const name = author.replace(/[*†]+$/, "");
+            const mark = author.slice(name.length);
+            return (
+              <>
+                {index > 0 && ", "}
+                {name === site.name ? <strong>{name}</strong> : name}
+                {mark && <sup>{mark}</sup>}
+              </>
+            );
+          })}
         </p>
       )
     }
     {venue && <p class="entry__venue">{venue}</p>}
+    {arxivId && <p class="entry__venue"><a href={`https://arxiv.org/abs/${arxivId}`}>arXiv:{arxivId}</a></p>}
     {summary && <p class="entry__summary">{summary}</p>}
     {
       links && links.length > 0 && (

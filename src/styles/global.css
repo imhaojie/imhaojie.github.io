@@ -383,6 +383,10 @@ a.news-highlight:hover {
   color: inherit;
 }
 
+.entry__title:has(+ .entry__authors) {
+  font-weight: 700;
+}
+
 .entry__title a:hover {
   color: var(--link);
 }

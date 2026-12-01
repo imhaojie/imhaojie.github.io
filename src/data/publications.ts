@@ -7,7 +7,8 @@ export type Publication = {
   title: string;
   /** Rendered in order; entries matching `site.name` are emphasised. */
   authors?: string[];
-  venue: string;
+  venue?: string;
+  arxivId?: string;
   href?: string;
   links?: EntryLink[];
   image?: { src: string; alt: string; thumb?: string };
@@ -26,11 +27,7 @@ export const publicationGroups: PublicationGroup[] = [
         title:
           "Listening to the Motion: Audio-Conditioned Kinematic Verification for Robust Audio-Visual Segmentation",
         authors: ["Haojie Hu*", "Senda Chen*", "Ying Shen†", "Lin Zhang"],
-        venue: "AAAI Conference on Artificial Intelligence (AAAI 2027) · Accepted",
-        href: "https://github.com/imhaojie/SKA-VCT",
-        links: [
-          { label: "Code", href: "https://github.com/imhaojie/SKA-VCT" },
-        ],
+        venue: "Forty-First AAAI Conference on Artificial Intelligence (AAAI), 2027",
         image: {
           src: "/assets/keva-framework.jpg",
           thumb: "/assets/thumbs/keva-framework.jpg",
@@ -47,7 +44,8 @@ export const publicationGroups: PublicationGroup[] = [
           "Lin Zhang",
         ],
         venue:
-          "Annual Conference on Neural Information Processing Systems (NeurIPS), 2026 · arXiv:2610.21613",
+          "Annual Conference on Neural Information Processing Systems (NeurIPS), 2026",
+        arxivId: "2610.21613",
         href: "https://arxiv.org/abs/2610.21613",
         links: [
           {
@@ -85,12 +83,12 @@ export const publicationGroups: PublicationGroup[] = [
           "Conghui He",
           "Weijia Li",
         ],
-        venue: "arXiv:2608.02218",
+        arxivId: "2608.02218",
         href: "https://arxiv.org/abs/2608.02218",
         links: [
           { label: "Paper", href: "https://arxiv.org/abs/2608.02218" },
           { label: "Code", href: "https://github.com/Shannon4Science/PosterMELD" },
-          { label: "Project", href: "https://imhaojie.github.io/PosterMELD/" },
+          { label: "Project page", href: "https://imhaojie.github.io/PosterMELD/" },
         ],
         image: {
           src: "/assets/postermeld-teaser.png",
