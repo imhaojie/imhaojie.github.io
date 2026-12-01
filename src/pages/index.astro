@@ -5,7 +5,7 @@ import Icon from "@components/Icon.astro";
 import { site } from "@data/site";
 import { education, honors, interests } from "@data/profile";
 import { news } from "@data/news";
-import { publicationGroups, publicationLegend } from "@data/publications";
+import { publicationGroups } from "@data/publications";
 import { projects } from "@data/projects";
 
 const [tongji, sjtu, sii] = site.affiliations;
@@ -68,10 +68,7 @@ const interestList =
     </ul>
   </div>
 
-  <h2 class="section__title" id="publications">
-    <span>&#128221; Publications</span>
-    <span class="publication-legend">{publicationLegend}</span>
-  </h2>
+  <h2 class="section__title" id="publications">&#128221; Publications</h2>
   {
     publicationGroups.map((group) => (
       <>

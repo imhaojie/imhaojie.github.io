@@ -26,7 +26,7 @@ export const publicationGroups: PublicationGroup[] = [
       {
         title:
           "Listening to the Motion: Audio-Conditioned Kinematic Verification for Robust Audio-Visual Segmentation",
-        authors: ["Haojie Hu*", "Senda Chen*", "Ying Shen†", "Lin Zhang"],
+        authors: ["Haojie Hu", "Senda Chen", "Ying Shen", "Lin Zhang"],
         venue: "Forty-First AAAI Conference on Artificial Intelligence (AAAI), 2027",
         image: {
           src: "/assets/keva-framework.jpg",
@@ -99,5 +99,3 @@ export const publicationGroups: PublicationGroup[] = [
     ],
   },
 ];
-
-export const publicationLegend = "* equal contribution, \u2020 corresponding author";
