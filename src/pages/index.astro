@@ -8,7 +8,7 @@ import { news } from "@data/news";
 import { publicationGroups } from "@data/publications";
 import { projects } from "@data/projects";
 
-const [tongji, sjtu, sii] = site.affiliations;
+const [sjtu, sii, tongji] = site.affiliations;
 const interestList =
   interests.slice(0, -1).join(", ") + ", and " + interests[interests.length - 1];
 ---
@@ -17,12 +17,13 @@ const interestList =
   <h1 class="page__title" id="about">&#128173; About me</h1>
   <div class="prose">
     <p>
-      I am an undergraduate student in Software Engineering at{" "}
-      <a href={tongji.url}>{tongji.name}</a> and an incoming Ph.D. student at{" "}
-      <a href={sjtu.url}>{sjtu.name}</a>, jointly trained at{" "}
-      <a href={sii.url}>{sii.name}</a>. My research interests include{" "}
+      I expect to begin joint Ph.D. training at{" "}
+      <a href={sjtu.url}>{sjtu.name}</a> and{" "}
+      <a href={sii.url}>{sii.name}</a> in September 2027. I’m currently a fourth-year Software Engineering undergraduate at{" "}
+      <a href={tongji.url}>{tongji.name}</a> (2023–present). My research interests include{" "}
       {interestList}.
     </p>
+    <p><strong>I’m actively seeking internship opportunities</strong> and have flexible availability.</p>
     <p id="experience">
       Since October 2026, I have been a research intern at <strong>Tencent PCG / Tencent Video</strong>.
       I’m responsible for training <strong>RallyVideo</strong>, our video foundation model.
@@ -37,12 +38,13 @@ const interestList =
       {
         education.map((entry) => (
           <li>
-            {entry.period}: {entry.degree},{" "}
-            {entry.institutionUrl ? (
-              <a href={entry.institutionUrl}>{entry.institution}</a>
-            ) : (
-              entry.institution
-            )}.
+            {entry.institutions.map((institution, index) => (
+              <>
+                {index > 0 && " / "}
+                <a href={institution.url}>{institution.name}</a>
+              </>
+            ))}
+            {" · "}{entry.degree}{" · "}{entry.period}
           </li>
         ))
       }

@@ -1,28 +1,17 @@
-export type EducationEntry = {
-  period: string;
-  degree: string;
-  institution: string;
-  institutionUrl?: string;
-};
+import { site } from "@data/site";
 
-export const education: EducationEntry[] = [
+const [sjtu, sii, tongji] = site.affiliations;
+
+export const education = [
   {
-    period: "Expected 2027.09",
-    degree: "Incoming Jointly Trained Ph.D. Student",
-    institution: "Shanghai Innovation Institute",
-    institutionUrl: "https://www.sii.edu.cn/",
+    institutions: [sjtu, sii],
+    degree: "Joint Ph.D. in Computer Science and Technology",
+    period: "Expected start: September 2027",
   },
   {
-    period: "Expected 2027.09",
-    degree: "Incoming Ph.D. Student",
-    institution: "Shanghai Jiao Tong University",
-    institutionUrl: "https://www.sjtu.edu.cn/",
-  },
-  {
-    period: "2023.09 - 2027.06 (expected)",
-    degree: "B.Eng., Software Engineering",
-    institution: "Tongji University",
-    institutionUrl: "https://www.tongji.edu.cn/",
+    institutions: [tongji],
+    degree: "B.Eng. in Software Engineering (fourth year)",
+    period: "2023–present",
   },
 ];
 
