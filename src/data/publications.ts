@@ -72,14 +72,8 @@ export const publicationGroups: PublicationGroup[] = [
     ],
   },
   {
-    heading: "Preprints & Submissions",
+    heading: "Preprints",
     entries: [
-      {
-        title:
-          "WorldOdom: Closing the Loop on Pose Blindness in Interactive Video World Models",
-        authors: ["Haojie Hu (first author)"],
-        venue: "CVPR 2027 · Under review",
-      },
       {
         title:
           "PosterMELD: Multi-Agent Paper-to-Poster Generation for Controllable Design Diversity with Editable Print-Ready Outputs",
@@ -91,7 +85,7 @@ export const publicationGroups: PublicationGroup[] = [
           "Conghui He",
           "Weijia Li",
         ],
-        venue: "Submitted to CVPR 2027 · arXiv:2608.02218",
+        venue: "arXiv:2608.02218",
         href: "https://arxiv.org/abs/2608.02218",
         links: [
           { label: "Paper", href: "https://arxiv.org/abs/2608.02218" },
