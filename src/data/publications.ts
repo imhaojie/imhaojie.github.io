@@ -24,6 +24,21 @@ export const publicationGroups: PublicationGroup[] = [
     entries: [
       {
         title:
+          "Listening to the Motion: Audio-Conditioned Kinematic Verification for Robust Audio-Visual Segmentation",
+        authors: ["Haojie Hu*", "Senda Chen*", "Ying Shen†", "Lin Zhang"],
+        venue: "AAAI Conference on Artificial Intelligence (AAAI 2027) · Accepted",
+        href: "https://github.com/imhaojie/SKA-VCT",
+        links: [
+          { label: "Code", href: "https://github.com/imhaojie/SKA-VCT" },
+        ],
+        image: {
+          src: "/assets/keva-framework.jpg",
+          thumb: "/assets/thumbs/keva-framework.jpg",
+          alt: "KEVA architecture: spectral-kinematic alignment, motion-prompted queries, boundary refinement",
+        },
+      },
+      {
+        title:
           "To Think or Not to Think: Pre-Decisional Reasoning Budgets for Referring Audio-Visual Segmentation",
         authors: [
           "Haojie Hu",
@@ -81,25 +96,6 @@ export const publicationGroups: PublicationGroup[] = [
           src: "/assets/postermeld-teaser.png",
           thumb: "/assets/thumbs/postermeld-teaser.jpg",
           alt: "PosterMELD generated posters showing editable, print-ready layouts",
-        },
-      },
-    ],
-  },
-  {
-    heading: "Under Review",
-    entries: [
-      {
-        title:
-          "Listening to the Motion: Audio-Conditioned Kinematic Verification for Robust Audio-Visual Segmentation",
-        venue: "Under review - code released",
-        href: "https://github.com/imhaojie/SKA-VCT",
-        links: [
-          { label: "Code", href: "https://github.com/imhaojie/SKA-VCT" },
-        ],
-        image: {
-          src: "/assets/keva-framework.jpg",
-          thumb: "/assets/thumbs/keva-framework.jpg",
-          alt: "KEVA architecture: spectral-kinematic alignment, motion-prompted queries, boundary refinement",
         },
       },
     ],

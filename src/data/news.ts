@@ -8,6 +8,12 @@ export type NewsItem = {
 
 export const news: NewsItem[] = [
   {
+    date: "12/2026",
+    highlight: "Listening to the Motion",
+    body: "was accepted to AAAI 2027.",
+    href: "https://github.com/imhaojie/SKA-VCT",
+  },
+  {
     date: "10/2026",
     highlight: "To Think or Not to Think",
     body:
