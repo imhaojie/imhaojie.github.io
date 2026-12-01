@@ -1,11 +1,11 @@
 export const site = {
   name: "Haojie Hu",
   nameCn: "胡浩杰",
-  role: "Fourth-year Software Engineering undergraduate at Tongji University",
+  role: "Software Engineering undergraduate at Tongji University",
   location: "Shanghai, China",
-  bio: "Incoming joint Ph.D. student at Shanghai Jiao Tong University and Shanghai Innovation Institute, with an expected start in September 2027. Fourth-year Software Engineering undergraduate at Tongji University.",
+  bio: "Incoming joint Ph.D. student at Shanghai Jiao Tong University and Shanghai Innovation Institute, with an expected start in September 2027. Software Engineering undergraduate at Tongji University.",
   description:
-    "Haojie Hu is a fourth-year Software Engineering undergraduate at Tongji University and expects to begin joint Ph.D. training at Shanghai Jiao Tong University and Shanghai Innovation Institute in September 2027. He is actively seeking internship opportunities.",
+    "Haojie Hu is a Software Engineering undergraduate at Tongji University and expects to begin joint Ph.D. training at Shanghai Jiao Tong University and Shanghai Innovation Institute in September 2027. He is seeking internships in foundation models, multimodal AI, and world models.",
   url: "https://imhaojie.github.io",
   portrait: "/assets/avatar.jpg",
   affiliations: [

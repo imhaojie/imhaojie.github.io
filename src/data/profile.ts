@@ -10,7 +10,7 @@ export const education = [
   },
   {
     institutions: [tongji],
-    degree: "B.Eng. in Software Engineering (fourth year)",
+    degree: "B.Eng. in Software Engineering",
     period: "2023–present",
   },
 ];
