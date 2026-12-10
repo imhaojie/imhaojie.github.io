@@ -14,8 +14,8 @@ const interestList =
 ---
 
 <BaseLayout>
-  <section class="about prose" id="about" aria-labelledby="about-title">
-    <h1 class="page__title" id="about-title">About me</h1>
+  <h1 class="page__title" id="about">&#128173; About me</h1>
+  <div class="prose">
     <p>
       I expect to begin joint Ph.D. training at{" "}
       <a href={sjtu.url}>{sjtu.name}</a> and{" "}
@@ -23,55 +23,54 @@ const interestList =
       <a href={tongji.url}>{tongji.name}</a> (2023–present). My research interests include{" "}
       {interestList}.
     </p>
-    <p class="availability"><strong>Actively seeking internships</strong> in foundation models, multimodal AI, and world models · Flexible schedule</p>
+    <p><strong>Actively seeking internships</strong> in foundation models, multimodal AI, and world models · Flexible schedule</p>
     <p id="experience">
       Since October 2026, I have been a research intern at <strong>Tencent PCG / Tencent Video</strong>.
       I’m responsible for training <strong>RallyVideo</strong>, our video foundation model.
       I build data pipelines to clean training data and select high-quality samples, and I run evaluations.
       I also study memory mechanisms in world models and joint audio-video editing.
     </p>
-  </section>
+  </div>
 
-  <h2 class="section__title" id="education">Education</h2>
-  <ul class="education-list">
-    {
-      education.map((entry) => (
-        <li>
-          <div>
-            <p class="education-list__schools">{entry.institutions.map((institution, index) => (
+  <h2 class="section__title" id="education">&#128214; Education</h2>
+  <div class="prose">
+    <ul>
+      {
+        education.map((entry) => (
+          <li>
+            {entry.institutions.map((institution, index) => (
               <>
                 {index > 0 && " / "}
                 <a href={institution.url}>{institution.name}</a>
               </>
-            ))}</p>
-            <p class="education-list__degree">{entry.degree}</p>
-          </div>
-          <span class="education-list__period">{entry.period}</span>
-        </li>
-      ))
-    }
-  </ul>
+            ))}
+            {" · "}{entry.degree}{" · "}{entry.period}
+          </li>
+        ))
+      }
+    </ul>
+  </div>
 
-  <h2 class="section__title" id="news">News</h2>
-  <ul class="news-list">
-    {
-      news.map((item) => (
-        <li>
-          <span class="news-list__date">{item.date}</span>{" "}
-          <span>
+  <h2 class="section__title" id="news">&#128293; News</h2>
+  <div class="prose">
+    <ul>
+      {
+        news.map((item) => (
+          <li>
+            [{item.date}]{" "}
             {item.href ? (
               <a class="news-highlight" href={item.href}>{item.highlight}</a>
             ) : (
-              <strong class="news-highlight">{item.highlight}</strong>
+              <span class="news-highlight">{item.highlight}</span>
             )}{" "}
             {item.body}
-          </span>
-        </li>
-      ))
-    }
-  </ul>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
 
-  <h2 class="section__title" id="publications">Publications</h2>
+  <h2 class="section__title" id="publications">&#128221; Publications</h2>
   {
     publicationGroups.map((group) => (
       <>
@@ -91,7 +90,7 @@ const interestList =
     ))
   }
 
-  <h2 class="section__title" id="projects">Projects</h2>
+  <h2 class="section__title" id="projects">&#128640; Projects</h2>
   {
     projects.map((project) => (
       <Entry
@@ -105,7 +104,7 @@ const interestList =
     ))
   }
 
-  <h2 class="section__title" id="honors">Honors and Awards</h2>
+  <h2 class="section__title" id="honors">&#127894; Honors and Awards</h2>
   <ul class="award-list">
     {
       honors.map((honor) => (

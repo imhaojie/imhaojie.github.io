@@ -5,15 +5,12 @@ import { site } from "@data/site";
 
 <aside class="sidebar">
   <img class="author__avatar" src={site.portrait} alt={`${site.name} (${site.nameCn})`} width="175" height="175" />
-  <div class="author__details">
+  <div>
     <h2 class="author__name">
       {site.name} <span class="author__name-cn">({site.nameCn})</span>
     </h2>
     <p class="author__bio">{site.bio}</p>
-    <div class="author__contacts">
-      <a href={site.links.email}><Icon name="mail" />Email</a>
-      <a href={site.links.github} rel="me"><Icon name="github" />GitHub</a>
-    </div>
+    <a class="author__follow" href={site.links.github} rel="me">Follow</a>
     <ul class="author__urls">
       <li><Icon name="pin" /><span>{site.location}</span></li>
       {
@@ -24,6 +21,14 @@ import { site } from "@data/site";
           </li>
         ))
       }
+      <li>
+        <Icon name="mail" />
+        <a href={site.links.email}>Email</a>
+      </li>
+      <li>
+        <Icon name="github" />
+        <a href={site.links.github}>Github</a>
+      </li>
     </ul>
   </div>
 </aside>
