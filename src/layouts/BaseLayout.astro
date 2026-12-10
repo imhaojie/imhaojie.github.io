@@ -43,7 +43,7 @@ const canonical = new URL(Astro.url.pathname, site.url);
       image: new URL(site.portrait, site.url).toString(),
       jobTitle: site.role,
       affiliation: site.affiliations.map((a) => ({ "@type": "Organization", name: a.name, url: a.url })),
-      sameAs: [site.links.github],
+      sameAs: [site.links.github, site.links.linkedin],
     })} />
   </head>
   <body>
