@@ -1,22 +1,27 @@
 ---
 import Masthead from "@components/Masthead.astro";
 import Sidebar from "@components/Sidebar.astro";
-import { site } from "@data/site";
+import { site, type Lang } from "@data/site";
 import "@styles/global.css";
 
 type Props = {
+  lang: Lang;
   title?: string;
   description?: string;
 };
 
-const { title, description = site.description } = Astro.props;
-const fullName = `${site.name} (${site.nameCn})`;
-const pageTitle = title ? `${title} | ${site.name}` : fullName;
+const { lang, title, description = site.description[lang] } = Astro.props;
+const fullName =
+  lang === "zh"
+    ? `${site.nameCn} (${site.name})`
+    : `${site.name} (${site.nameCn})`;
+const pageTitle = title ? `${title} | ${fullName}` : fullName;
 const canonical = new URL(Astro.url.pathname, site.url);
+const htmlLang = lang === "zh" ? "zh-CN" : "en";
 ---
 
 <!doctype html>
-<html lang="en">
+<html lang={htmlLang}>
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -25,6 +30,8 @@ const canonical = new URL(Astro.url.pathname, site.url);
     <meta name="description" content={description} />
     <meta name="author" content={site.name} />
     <link rel="canonical" href={canonical} />
+    <link rel="alternate" hreflang="en" href={`${site.url}/`} />
+    <link rel="alternate" hreflang="zh-CN" href={`${site.url}/zh/`} />
     <link rel="icon" type="image/jpeg" href={site.portrait} />
     <meta name="theme-color" content="#ffffff" />
     <meta property="og:type" content="website" />
@@ -34,25 +41,35 @@ const canonical = new URL(Astro.url.pathname, site.url);
     <meta property="og:url" content={canonical} />
     <meta property="og:image" content={new URL(site.portrait, site.url)} />
     <meta name="twitter:card" content="summary" />
-    <script type="application/ld+json" is:inline set:html={JSON.stringify({
-      "@context": "https://schema.org",
-      "@type": "Person",
-      name: site.name,
-      alternateName: site.nameCn,
-      url: site.url,
-      image: new URL(site.portrait, site.url).toString(),
-      jobTitle: site.role,
-      affiliation: site.affiliations.map((a) => ({ "@type": "Organization", name: a.name, url: a.url })),
-      sameAs: [site.links.github, site.links.linkedin],
-    })} />
+    <script
+      type="application/ld+json"
+      is:inline
+      set:html={JSON.stringify({
+        "@context": "https://schema.org",
+        "@type": "Person",
+        name: site.name,
+        alternateName: site.nameCn,
+        url: site.url,
+        image: new URL(site.portrait, site.url).toString(),
+        jobTitle: site.role.en,
+        affiliation: Object.values(site.affiliations).map((a) => ({
+          "@type": "Organization",
+          name: a.name.en,
+          url: a.url,
+        })),
+        sameAs: [site.links.github],
+      })}
+    />
   </head>
   <body>
-    <Masthead />
-    <div class="site-layout">
-      <Sidebar />
-      <main class="page" id="main">
-        <slot />
-      </main>
+    <Masthead lang={lang} />
+    <div id="main" class="site-layout">
+      <Sidebar lang={lang} />
+      <article class="page">
+        <div class="page__content">
+          <slot />
+        </div>
+      </article>
     </div>
   </body>
 </html>

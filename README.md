@@ -1,42 +1,33 @@
 # Haojie Hu — Personal Website
 
-Astro-powered academic homepage for Haojie Hu (胡浩杰), a one-to-one port of the
-AcadHomepage layout: sticky sidebar, then About / Education / News /
-Publications / Projects / Honors on a single page.
+Astro-powered bilingual (English / 中文版) academic researcher homepage for **Haojie Hu (胡浩杰)**, styled after the AcadHomepage layout (`alickzhu.github.io` reference): sticky top navigation bar with language switch, profile sidebar, structured About / Research Interests / News / Publications / Projects / Internships / Education / Honors sections, and 40%/60% `.paper-box` cards with venue corner badges.
 
 ## Structure
 
-```
+```text
 src/
-  data/            # all content lives here — edit these, not the templates
-    site.ts          identity, bio, affiliations, contact links
-    profile.ts       education, research interests, honours
-    news.ts          dated news items
-    publications.ts  papers, grouped by section
-    projects.ts      project entries
-  components/      # Masthead, Sidebar, Entry, Icon
-  layouts/         # BaseLayout — head tags and page shell
-  pages/           # index only
-  styles/          # global.css — the ported stylesheet
-public/assets/     # portrait, figures, and 528px thumbnails
+  data/             # bilingual content lives here — edit these, not the templates
+    site.ts           identity, navigation, section labels, affiliations, inline logos
+    profile.ts        research interests, internships, education, honors
+    news.ts           dated news items with inline links and logos
+    publications.ts   conference papers and preprints with takeaway highlights
+    projects.ts       featured hackathon/engineering projects and compact coursework
+  components/       # Masthead, Sidebar, PaperCard, HomePage, Icon
+  layouts/          # BaseLayout — head tags, JSON-LD, page shell
+  pages/
+    index.astro       English homepage (/)
+    zh/index.astro    Chinese homepage (/zh/)
+  styles/           # global.css
+public/assets/      # avatar, high-res paper/project figures, thumbs/, logos/
 ```
 
-To add a paper, append to `src/data/publications.ts`. Put the preview image in
-`public/assets/` and a 528px-wide JPEG in `public/assets/thumbs/`; entries
-render at 176×108 and link to the full-size file.
-
-## Development
+## Development & Build
 
 ```bash
 npm install
 npm run dev
-```
-
-## Build
-
-```bash
 npm run build
 npm run preview
 ```
 
-Pushing to `main` builds and deploys via GitHub Actions.
+Pushing to `main` builds and deploys automatically via GitHub Actions.

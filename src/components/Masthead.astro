@@ -1,9 +1,83 @@
 ---
-import { site } from "@data/site";
+import { site, type Lang } from "@data/site";
+
+type Props = {
+  lang: Lang;
+};
+
+const { lang } = Astro.props;
+const nav = site.nav[lang];
 ---
 
 <header class="masthead">
   <div class="masthead__inner">
-    <a class="masthead__brand" href="/">{site.name}</a>
+    <nav class="greedy-nav" aria-label={lang === "zh" ? "主导航" : "Primary navigation"}>
+      <a class="masthead__brand" href="#about-me">{nav.brand}</a>
+      <a class="masthead__lang" href={nav.switchHref}>{nav.switchLabel}</a>
+
+      <ul class="visible-links">
+        {
+          nav.items.map((item) => (
+            <li>
+              <a href={item.href}>{item.label}</a>
+            </li>
+          ))
+        }
+      </ul>
+
+      <button
+        class="nav-toggle"
+        type="button"
+        aria-expanded="false"
+        aria-controls="mobile-nav-menu"
+        aria-label={lang === "zh" ? "展开导航菜单" : "Toggle navigation menu"}
+      >
+        <span class="nav-toggle__bars" aria-hidden="true"></span>
+      </button>
+
+      <ul id="mobile-nav-menu" class="hidden-links" hidden>
+        {
+          nav.items.map((item) => (
+            <li>
+              <a href={item.href}>{item.label}</a>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
   </div>
 </header>
+
+<script is:inline>
+  (() => {
+    const toggle = document.querySelector(".nav-toggle");
+    const menu = document.getElementById("mobile-nav-menu");
+    if (!toggle || !menu) return;
+
+    const closeMenu = () => {
+      toggle.setAttribute("aria-expanded", "false");
+      menu.setAttribute("hidden", "");
+    };
+
+    toggle.addEventListener("click", (event) => {
+      event.stopPropagation();
+      const expanded = toggle.getAttribute("aria-expanded") === "true";
+      toggle.setAttribute("aria-expanded", String(!expanded));
+      if (expanded) {
+        menu.setAttribute("hidden", "");
+      } else {
+        menu.removeAttribute("hidden");
+      }
+    });
+
+    menu.querySelectorAll("a").forEach((link) => {
+      link.addEventListener("click", closeMenu);
+    });
+
+    document.addEventListener("click", (event) => {
+      if (!menu.hasAttribute("hidden") && !menu.contains(event.target) && event.target !== toggle) {
+        closeMenu();
+      }
+    });
+  })();
+</script>

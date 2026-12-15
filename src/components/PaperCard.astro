@@ -1,0 +1,104 @@
+---
+import Icon from "@components/Icon.astro";
+import { site, type Lang } from "@data/site";
+import type { EntryLink } from "@data/publications";
+
+type Props = {
+  lang: Lang;
+  title: string;
+  badge: string;
+  href?: string;
+  authors?: string[];
+  venue?: string;
+  links?: EntryLink[];
+  highlights: string[];
+  image: {
+    src: string;
+    alt: string;
+  };
+};
+
+const { lang, title, badge, href, authors, venue, links, highlights, image } =
+  Astro.props;
+---
+
+<article class="paper-box">
+  <div class="paper-box__image">
+    <a
+      class="paper-box__figure-link"
+      href={image.src}
+      target="_blank"
+      rel="noopener noreferrer"
+      aria-label={lang === "zh" ? `查看大图：${title}` : `Open full figure: ${title}`}
+    >
+      <span class="paper-box__badge">{badge}</span>
+      <img
+        class="paper-box__img"
+        src={image.src}
+        alt={image.alt}
+        loading="lazy"
+      />
+    </a>
+  </div>
+
+  <div class="paper-box__text">
+    <p class="paper-box__title">
+      {
+        href ? (
+          <a href={href} target="_blank" rel="noopener noreferrer">
+            {title}
+          </a>
+        ) : (
+          <span>{title}</span>
+        )
+      }
+    </p>
+
+    {
+      authors && authors.length > 0 && (
+        <p class="paper-box__authors">
+          {authors.map((author, index) => {
+            const clean = author.replace(/[*†]+$/, "");
+            const mark = author.slice(clean.length);
+            return (
+              <>
+                {index > 0 && ", "}
+                {clean === site.name ? <strong>{clean}</strong> : clean}
+                {mark && <sup>{mark}</sup>}
+              </>
+            );
+          })}
+          .
+        </p>
+      )
+    }
+
+    {venue && <p class="paper-box__venue">{venue}</p>}
+
+    {
+      links && links.length > 0 && (
+        <div class="paper-box__links">
+          {links.map((link) => (
+            <a
+              class:list={["action-pill", link.kind && `action-pill--${link.kind}`]}
+              href={link.href}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              {link.kind === "code" && <Icon name="github" class="action-pill__icon" />}
+              <span>{link.label[lang]}</span>
+            </a>
+          ))}
+        </div>
+      )
+    }
+
+    {
+      highlights.length > 0 && (
+        <ul class="paper-box__highlights">
+          {highlights.map((bullet) => <li>{bullet}</li>)}
+        </ul>
+      )
+    }
+  </div>
+</article>

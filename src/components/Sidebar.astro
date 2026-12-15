@@ -1,38 +1,73 @@
 ---
 import Icon from "@components/Icon.astro";
-import { site } from "@data/site";
+import { site, type Lang } from "@data/site";
+
+type Props = {
+  lang: Lang;
+};
+
+const { lang } = Astro.props;
+const bioLines = site.sidebarBio[lang];
 ---
 
 <aside class="sidebar">
-  <img class="author__avatar" src={site.portrait} alt={`${site.name} (${site.nameCn})`} width="175" height="175" />
-  <div>
-    <h2 class="author__name">
-      {site.name} <span class="author__name-cn">({site.nameCn})</span>
-    </h2>
-    <p class="author__bio">{site.bio}</p>
-    <a class="author__follow" href={site.links.github} rel="me">Follow</a>
-    <ul class="author__urls">
-      <li><Icon name="pin" /><span>{site.location}</span></li>
-      {
-        site.affiliations.map((a) => (
-          <li>
-            <Icon name="school" />
-            <a href={a.url}>{a.name}</a>
-          </li>
-        ))
-      }
-      <li>
-        <Icon name="mail" />
-        <a href={site.links.email}>Email</a>
-      </li>
-      <li>
-        <Icon name="github" />
-        <a href={site.links.github}>Github</a>
-      </li>
-      <li>
-        <Icon name="linkedin" />
-        <a href={site.links.linkedin} rel="me">LinkedIn</a>
-      </li>
-    </ul>
+  <div class="profile-box">
+    <div class="author__avatar-wrap">
+      <img
+        class="author__avatar"
+        src={site.portrait}
+        alt={`${site.name} (${site.nameCn})`}
+        width="175"
+        height="175"
+      />
+    </div>
+
+    <div class="author__content">
+      <h2 class="author__name">
+        {site.name}<br />
+        <span class="author__name-cn">({site.nameCn})</span>
+      </h2>
+      <p class="author__bio">
+        {
+          bioLines.map((line, index) => (
+            <>
+              {index > 0 && <br />}
+              {line}
+            </>
+          ))
+        }
+      </p>
+      <p class="author__note">
+        {
+          site.sidebarNote[lang].map((line, index) => (
+            <>
+              {index > 0 && <br />}
+              {line}
+            </>
+          ))
+        }
+      </p>
+    </div>
+
+    <div class="author__urls-wrapper">
+      <ul class="author__urls">
+        <li class="author__url--location">
+          <Icon name="pin" />
+          <span>{site.location[lang]}</span>
+        </li>
+        <li>
+          <a href={site.links.email} aria-label="Email">
+            <Icon name="mail" />
+            <span>{lang === "zh" ? "邮箱" : "Email"}</span>
+          </a>
+        </li>
+        <li>
+          <a href={site.links.github} rel="me" aria-label="GitHub">
+            <Icon name="github" />
+            <span>GitHub</span>
+          </a>
+        </li>
+      </ul>
+    </div>
   </div>
 </aside>

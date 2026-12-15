@@ -1,0 +1,397 @@
+---
+import BaseLayout from "@layouts/BaseLayout.astro";
+import PaperCard from "@components/PaperCard.astro";
+import { site, type Lang } from "@data/site";
+import {
+  education,
+  honors,
+  internships,
+  researchInterests,
+} from "@data/profile";
+import { news } from "@data/news";
+import { publicationGroups } from "@data/publications";
+import { compactProjects, featuredProjects } from "@data/projects";
+
+type Props = {
+  lang: Lang;
+};
+
+const { lang } = Astro.props;
+const t = site.sections[lang];
+const { sjtu, sii, tongji } = site.affiliations;
+const logos = site.logos;
+---
+
+<BaseLayout lang={lang}>
+  <h1 class="section-heading section-heading--first" id="about-me">
+    <span aria-hidden="true">👨‍🎓</span> {t.about}
+  </h1>
+
+  <div class="about-prose">
+    {
+      lang === "en" ? (
+        <>
+          <p>
+            I am an incoming joint Ph.D. student in Computer Science and Technology at{" "}
+            <a href={sjtu.url} target="_blank" rel="noopener noreferrer">
+              {sjtu.name.en}
+            </a>{" "}
+            <img class="inline-logo inline-logo--seal" src={sjtu.logo.src} alt={sjtu.logo.alt} />{" "}
+            and{" "}
+            <a href={sii.url} target="_blank" rel="noopener noreferrer">
+              {sii.name.en}
+            </a>{" "}
+            <img class="inline-logo inline-logo--seal" src={sii.logo.src} alt={sii.logo.alt} />{" "}
+            (expected start: September 2027). Currently, I am a Software Engineering undergraduate at{" "}
+            <a href={tongji.url} target="_blank" rel="noopener noreferrer">
+              {tongji.name.en}
+            </a>{" "}
+            <img class="inline-logo inline-logo--seal" src={tongji.logo.src} alt={tongji.logo.alt} />{" "}
+            (GPA <strong>4.79/5.00</strong>, rank <strong>6/191</strong>, top 3%). I have published
+            first-author papers at top-tier AI conferences including <strong>NeurIPS 2026</strong>{" "}
+            and <strong>AAAI 2027</strong>.
+          </p>
+          <p>
+            I am currently a research intern at <strong>Tencent PCG / Tencent Video</strong>{" "}
+            <img class="inline-logo inline-logo--wordmark" src={logos.tencent.src} alt={logos.tencent.alt} />{" "}
+            <img class="inline-logo inline-logo--seal" src={logos.tencentVideo.src} alt={logos.tencentVideo.alt} />.
+            I am responsible for training <strong>RallyVideo</strong>, the team’s video foundation
+            model—building video data cleaning, quality filtering, and sample curation pipelines, and
+            running evaluations to guide training iterations. I also explore temporal memory
+            mechanisms in world models and joint audio-video editing.
+          </p>
+          <p>
+            Previously, I conducted research internships at{" "}
+            <a href="https://www.shlab.org.cn/" target="_blank" rel="noopener noreferrer">
+              Shanghai AI Laboratory
+            </a>{" "}
+            <img class="inline-logo inline-logo--wordmark" src={logos.shlab.src} alt={logos.shlab.alt} />{" "}
+            /{" "}
+            <a href="https://www.sigs.tsinghua.edu.cn/" target="_blank" rel="noopener noreferrer">
+              Tsinghua Shenzhen International Graduate School
+            </a>{" "}
+            <img class="inline-logo inline-logo--seal" src={logos.tsinghua.src} alt={logos.tsinghua.alt} />{" "}
+            (leading <strong>PosterMELD</strong> as first author) and the{" "}
+            <a href="https://sai.sjtu.edu.cn/" target="_blank" rel="noopener noreferrer">
+              School of Artificial Intelligence, SJTU
+            </a>{" "}
+            <img class="inline-logo inline-logo--seal" src={logos.sjtu.src} alt={logos.sjtu.alt} />.
+            Beyond papers, I enjoy building verifiable end-to-end multimodal systems—our team won{" "}
+            <strong>2nd Place (Silver Award)</strong> at the{" "}
+            <strong>NBA × AWS BroadcastCode Macau Hackathon</strong> and presented our live demo to
+            Amazon CTO Dr. Werner Vogels and NBA executives.
+          </p>
+          <p class="callout-line">
+            <span aria-hidden="true">⭐</span>{" "}
+            <strong>
+              I am actively seeking research internships in foundation models, multimodal AI, and
+              world models (flexible schedule). Please feel free to{" "}
+              <a href={site.links.email}>contact me</a> about relevant opportunities!
+            </strong>
+          </p>
+        </>
+      ) : (
+        <>
+          <p>
+            我即将于 2027 年 9 月在{" "}
+            <a href={sjtu.url} target="_blank" rel="noopener noreferrer">
+              {sjtu.name.zh}
+            </a>{" "}
+            <img class="inline-logo inline-logo--seal" src={sjtu.logo.src} alt={sjtu.logo.alt} />{" "}
+            与{" "}
+            <a href={sii.url} target="_blank" rel="noopener noreferrer">
+              {sii.name.zh}
+            </a>{" "}
+            <img class="inline-logo inline-logo--seal" src={sii.logo.src} alt={sii.logo.alt} />{" "}
+            攻读计算机科学与技术联合培养博士学位，目前为{" "}
+            <a href={tongji.url} target="_blank" rel="noopener noreferrer">
+              {tongji.name.zh}
+            </a>{" "}
+            <img class="inline-logo inline-logo--seal" src={tongji.logo.src} alt={tongji.logo.alt} />{" "}
+            软件工程专业本科生（GPA <strong>4.79/5.00</strong>，专业排名 <strong>6/191</strong>，前
+            3%）。已在 <strong>NeurIPS 2026</strong>、<strong>AAAI 2027</strong>{" "}
+            等人工智能国际顶会发表多篇第一作者论文。
+          </p>
+          <p>
+            目前我在 <strong>腾讯 PCG / 腾讯视频</strong>{" "}
+            <img class="inline-logo inline-logo--wordmark" src={logos.tencent.src} alt={logos.tencent.alt} />{" "}
+            <img class="inline-logo inline-logo--seal" src={logos.tencentVideo.src} alt={logos.tencentVideo.alt} />{" "}
+            担任科研实习生，负责团队视频基础模型 <strong>RallyVideo</strong>{" "}
+            的训练与评测，搭建覆盖数据清洗、质量筛选与样本整理的视频训练数据管线，同时研究世界模型跨片段时序记忆机制与音视频联合编辑。
+          </p>
+          <p>
+            此前，我曾在{" "}
+            <a href="https://www.shlab.org.cn/" target="_blank" rel="noopener noreferrer">
+              上海人工智能实验室
+            </a>{" "}
+            <img class="inline-logo inline-logo--wordmark" src={logos.shlab.src} alt={logos.shlab.alt} />{" "}
+            /{" "}
+            <a href="https://www.sigs.tsinghua.edu.cn/" target="_blank" rel="noopener noreferrer">
+              清华大学深圳国际研究生院
+            </a>{" "}
+            <img class="inline-logo inline-logo--seal" src={logos.tsinghua.src} alt={logos.tsinghua.alt} />{" "}
+            （作为第一作者主导 <strong>PosterMELD</strong>）及{" "}
+            <a href="https://sai.sjtu.edu.cn/" target="_blank" rel="noopener noreferrer">
+              上海交通大学人工智能学院
+            </a>{" "}
+            <img class="inline-logo inline-logo--seal" src={logos.sjtu.src} alt={logos.sjtu.alt} />{" "}
+            担任科研实习生。科研之外，我热衷于构建可验证的端到端多模态系统，团队在{" "}
+            <strong>NBA × AWS BroadcastCode 澳门黑客松</strong> 斩获{" "}
+            <strong>全场亚军（银奖）</strong>，并向 Amazon CTO Dr. Werner Vogels 及 NBA
+            高管现场路演。
+          </p>
+          <p class="callout-line">
+            <span aria-hidden="true">⭐</span>{" "}
+            <strong>
+              我正在积极寻找基础模型、多模态 AI 与世界模型方向的科研实习机会（时间安排灵活），欢迎通过{" "}
+              <a href={site.links.email}>邮件</a> 与我联系交流！
+            </strong>
+          </p>
+        </>
+      )
+    }
+  </div>
+
+  <h1 class="section-heading" id="research-interests">
+    <span aria-hidden="true">🔬</span> {t.interests}
+  </h1>
+  <ul class="bullet-list">
+    {
+      researchInterests.map((item) => (
+        <li>
+          {item.children ? (
+            <>
+              <strong>{item.title[lang]}</strong>
+              <ul class="sub-list">
+                {item.children.map((child) => (
+                  <li>
+                    <strong>{child.title[lang]}{lang === "zh" ? "：" : "."}</strong>{" "}
+                    {child.description[lang]}
+                  </li>
+                ))}
+              </ul>
+            </>
+          ) : (
+            <>
+              <strong>{item.title[lang]}{lang === "zh" ? "：" : "."}</strong>{" "}
+              {item.description?.[lang]}
+            </>
+          )}
+        </li>
+      ))
+    }
+  </ul>
+
+  <h1 class="section-heading" id="news">
+    <span aria-hidden="true">🔥</span> {t.news}
+  </h1>
+  <ul class="bullet-list news-list">
+    {
+      news.map((item) => (
+        <li>
+          <em class="entry-date">{item.date}:</em>{" "}
+          <span aria-hidden="true">{item.emoji}</span>{" "}
+          {item.content[lang].map((seg) => {
+            if (seg.type === "text") return seg.text;
+            if (seg.type === "strong") return <strong>{seg.text}</strong>;
+            if (seg.type === "link") {
+              return (
+                <a href={seg.href} target="_blank" rel="noopener noreferrer">
+                  {seg.bold ? <strong>{seg.text}</strong> : seg.text}
+                </a>
+              );
+            }
+            if (seg.type === "logo") {
+              return (
+                <>
+                  {" "}
+                  <img
+                    class={`inline-logo inline-logo--${seg.logo.variant ?? "seal"}`}
+                    src={seg.logo.src}
+                    alt={seg.logo.alt}
+                  />
+                </>
+              );
+            }
+            return null;
+          })}
+        </li>
+      ))
+    }
+  </ul>
+
+  <h1 class="section-heading" id="publications">
+    <span aria-hidden="true">📝</span> {t.publications}
+  </h1>
+  <p class="section-note">{t.authorLegend}</p>
+  {
+    publicationGroups.map((group) => (
+      <section class="pub-group">
+        <h2 class="subsection-heading">
+          <span aria-hidden="true">{group.emoji}</span> {group.heading[lang]}
+        </h2>
+        {group.entries.map((entry) => (
+          <PaperCard
+            lang={lang}
+            title={entry.title}
+            badge={entry.badge}
+            href={entry.href}
+            authors={entry.authors}
+            venue={entry.venue[lang]}
+            links={entry.links}
+            highlights={entry.highlights[lang]}
+            image={entry.image}
+          />
+        ))}
+      </section>
+    ))
+  }
+
+  <h1 class="section-heading" id="projects">
+    <span aria-hidden="true">🚀</span> {t.projects}
+  </h1>
+  {
+    featuredProjects.map((project) => (
+      <PaperCard
+        lang={lang}
+        title={project.title[lang]}
+        badge={project.badge[lang]}
+        href={project.repo}
+        venue={project.meta[lang]}
+        links={project.links}
+        highlights={project.highlights[lang]}
+        image={project.image}
+      />
+    ))
+  }
+  {
+    compactProjects.length > 0 && (
+      <ul class="bullet-list compact-list">
+        {compactProjects.map((item) => (
+          <li>
+            <code class="venue-pill">{item.tag[lang]}</code>{" "}
+            <a href={item.repo} target="_blank" rel="noopener noreferrer">
+              <strong>{item.title}</strong>
+            </a>
+            <br />
+            <span class="compact-list__summary">{item.summary[lang]}</span>
+          </li>
+        ))}
+      </ul>
+    )
+  }
+
+  <h1 class="section-heading" id="internships">
+    <span aria-hidden="true">💻</span> {t.internships}
+  </h1>
+  <ul class="bullet-list timeline-list">
+    {
+      internships.map((item) => (
+        <li>
+          <em class="entry-date">{item.period[lang]}</em>,{" "}
+          {item.orgUrl ? (
+            <a href={item.orgUrl} target="_blank" rel="noopener noreferrer">
+              <strong>{item.org[lang]}</strong>
+            </a>
+          ) : (
+            <strong>{item.org[lang]}</strong>
+          )}
+          {item.logos[0] && (
+            <>
+              {" "}
+              <img
+                class={`inline-logo inline-logo--${item.logos[0].variant ?? "seal"}`}
+                src={item.logos[0].src}
+                alt={item.logos[0].alt}
+              />
+            </>
+          )}
+          {item.secondaryOrg && (
+            <>
+              {" / "}
+              {item.secondaryOrgUrl ? (
+                <a href={item.secondaryOrgUrl} target="_blank" rel="noopener noreferrer">
+                  <strong>{item.secondaryOrg[lang]}</strong>
+                </a>
+              ) : (
+                <strong>{item.secondaryOrg[lang]}</strong>
+              )}
+            </>
+          )}
+          {item.logos.slice(1).map((logo) => (
+            <>
+              {" "}
+              <img
+                class={`inline-logo inline-logo--${logo.variant ?? "seal"}`}
+                src={logo.src}
+                alt={logo.alt}
+              />
+            </>
+          ))}
+          {" · "}
+          <em>{item.role[lang]}</em>
+          <p class="timeline-list__detail">{item.summary[lang]}</p>
+        </li>
+      ))
+    }
+  </ul>
+
+  <h1 class="section-heading" id="education">
+    <span aria-hidden="true">📖</span> {t.education}
+  </h1>
+  <ul class="bullet-list timeline-list">
+    {
+      education.map((entry) => (
+        <li>
+          <em class="entry-date">{entry.period[lang]}</em>, <strong>{entry.degree[lang]}</strong>,{" "}
+          {entry.institutions.map((inst, idx) => (
+            <>
+              {idx > 0 && " / "}
+              <a href={inst.url} target="_blank" rel="noopener noreferrer">
+                {inst.name[lang]}
+              </a>{" "}
+              <img
+                class={`inline-logo inline-logo--${inst.logo.variant ?? "seal"}`}
+                src={inst.logo.src}
+                alt={inst.logo.alt}
+              />
+            </>
+          ))}
+          {lang === "zh" ? "，" : ", "}
+          {entry.location[lang]}
+          {lang === "zh" ? "。" : "."}
+          {entry.note && <p class="timeline-list__detail">{entry.note[lang]}</p>}
+        </li>
+      ))
+    }
+  </ul>
+
+  <h1 class="section-heading" id="honors">
+    <span aria-hidden="true">🏅</span> {t.honors}
+  </h1>
+  <ul class="bullet-list honors-list">
+    {
+      honors.map((honor) => (
+        <li>
+          <em class="entry-date">{honor.year}</em>{" "}
+          {honor.highlight ? (
+            <strong>{honor.title[lang]}</strong>
+          ) : (
+            <span>{honor.title[lang]}</span>
+          )}
+          {honor.detail && (
+            <span class="honor-detail">
+              {lang === "zh" ? `（${honor.detail[lang]}）` : ` (${honor.detail[lang]})`}
+            </span>
+          )}
+        </li>
+      ))
+    }
+  </ul>
+
+  <footer class="page-updated">
+    <p>
+      {t.lastUpdatedLabel} {site.lastUpdated[lang]}
+    </p>
+  </footer>
+</BaseLayout>
