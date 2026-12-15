@@ -57,8 +57,8 @@ export const featuredProjects: Project[] = [
       zh: "DraftCode：多智能体 NBA 选秀预测系统",
     },
     badge: {
-      en: "3rd Place",
-      zh: "上海赛区季军",
+      en: "3rd Place · Bronze",
+      zh: "黑客松季军 · 铜奖",
     },
     meta: {
       en: "AWS Summit Shanghai 2026 Hackathon · Jun 2026",
@@ -75,11 +75,11 @@ export const featuredProjects: Project[] = [
     highlights: {
       en: [
         "Fuses player potential, expert mocks, and market odds across 30 team-specific GM agents, invoking LLMs only when signals disagree while running 1,500 deterministic Monte Carlo simulations and the Hungarian algorithm for duplicate-free 30-pick slates.",
-        "Delivered in 24 hours on AWS serverless infrastructure (SAM, Fargate, DynamoDB, Step Functions, Lambda, S3) with confidence scores and auditable reasoning trails; placed 3rd and advanced to the Macau round.",
+        "Delivered in 24 hours on AWS serverless infrastructure (SAM, Fargate, DynamoDB, Step Functions, Lambda, S3) with confidence scores and auditable reasoning trails; won the Bronze Award (3rd Place) and advanced directly to the Macau Finals.",
       ],
       zh: [
         "融合球员潜力、专家模拟选秀与市场赔率三类信号，构建 30 个球队 GM Agent，在信号分歧时调用大模型裁决，结合 1,500 次蒙特卡洛模拟与匈牙利算法生成无重复的 30 顺位预测。",
-        "24 小时内基于 AWS Serverless（SAM、Fargate、DynamoDB、Step Functions、Lambda、S3）交付可运行预测程序与可核验审计页面，获得季军并晋级澳门赛段。",
+        "24 小时内基于 AWS Serverless（SAM、Fargate、DynamoDB、Step Functions、Lambda、S3）交付可运行预测程序与可核验审计页面，荣获铜奖（季军）并直通澳门总决赛。",
       ],
     },
     image: {

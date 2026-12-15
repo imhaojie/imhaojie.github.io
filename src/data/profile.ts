@@ -174,8 +174,8 @@ export const honors: HonorEntry[] = [
   {
     year: "2026",
     title: {
-      en: "Tongji University Academic Pioneer",
-      zh: "同济大学学术先锋标兵",
+      en: "Tongji University Academic Star",
+      zh: "同济大学学术之星标兵",
     },
     detail: {
       en: "6 undergraduates university-wide; sole recipient in the college",
@@ -215,12 +215,12 @@ export const honors: HonorEntry[] = [
   {
     year: "2026",
     title: {
-      en: "AWS × NBA AI Agent Algorithm Challenge, 3rd Place",
-      zh: "AWS × NBA AI 智能体算法挑战赛，季军",
+      en: "AWS × NBA AI Agent Algorithm Challenge, 3rd Place (Bronze Award)",
+      zh: "AWS × NBA AI 智能体算法挑战赛，季军（铜奖）",
     },
     detail: {
-      en: "AWS Summit Shanghai",
-      zh: "AWS 上海峰会",
+      en: "AWS Summit Shanghai; advanced directly to the Macau Finals",
+      zh: "AWS 上海峰会，直通澳门总决赛",
     },
     highlight: true,
   },

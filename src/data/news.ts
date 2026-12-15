@@ -19,12 +19,12 @@ export const news: NewsItem[] = [
     content: {
       en: [
         { type: "text", text: "Awarded " },
-        { type: "strong", text: "Tongji University Academic Pioneer" },
+        { type: "strong", text: "Tongji University Academic Star" },
         { type: "text", text: " (only 6 undergraduates selected university-wide; sole recipient in the college)!" },
       ],
       zh: [
         { type: "text", text: "获评" },
-        { type: "strong", text: "同济大学学术先锋标兵" },
+        { type: "strong", text: "同济大学学术之星标兵" },
         { type: "text", text: "（全校仅评选六位本科生，学院唯一获奖者）！" },
       ],
     },
@@ -180,16 +180,20 @@ export const news: NewsItem[] = [
     emoji: "🏆",
     content: {
       en: [
-        { type: "link", text: "DraftCode", href: "https://github.com/imhaojie/draftcode", bold: true },
-        { type: "text", text: " placed " },
-        { type: "strong", text: "3rd" },
-        { type: "text", text: " at the AWS Summit Shanghai 2026 Hackathon and advanced to the Macau round." },
+        { type: "link", text: "DraftCode: NBA Draft War Room", href: "https://github.com/imhaojie/draftcode", bold: true },
+        { type: "text", text: " won the " },
+        { type: "strong", text: "Bronze Award (3rd Place)" },
+        { type: "text", text: " at the AWS Summit Shanghai 2026 Hackathon, advancing directly to the " },
+        { type: "strong", text: "Macau Finals" },
+        { type: "text", text: "!" },
       ],
       zh: [
-        { type: "link", text: "DraftCode", href: "https://github.com/imhaojie/draftcode", bold: true },
-        { type: "text", text: " 在 AWS 上海峰会黑客松中获得" },
-        { type: "strong", text: "季军" },
-        { type: "text", text: "并晋级澳门赛段。" },
+        { type: "link", text: "DraftCode: NBA Draft War Room", href: "https://github.com/imhaojie/draftcode", bold: true },
+        { type: "text", text: " 在 AWS 亚马逊上海峰会黑客松中荣获" },
+        { type: "strong", text: "铜奖（季军）" },
+        { type: "text", text: "，" },
+        { type: "strong", text: "直通澳门总决赛" },
+        { type: "text", text: "！" },
       ],
     },
   },
