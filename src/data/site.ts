@@ -112,8 +112,8 @@ export const site = {
     githubHandle: "imhaojie",
     profileRepo: "https://github.com/imhaojie/imhaojie",
     siteRepo: "https://github.com/imhaojie/imhaojie.github.io",
-    email: "mailto:3038115521@qq.com",
-    emailLabel: "3038115521@qq.com",
+    email: "mailto:2351493@tongji.edu.cn",
+    emailLabel: "2351493@tongji.edu.cn",
   },
   nav: {
     en: {
