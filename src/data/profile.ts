@@ -178,8 +178,8 @@ export const honors: HonorEntry[] = [
       zh: "同济大学学术先锋标兵",
     },
     detail: {
-      en: "Only 6 undergraduates university-wide; sole recipient in the college",
-      zh: "全校仅评选六位本科生，学院唯一获奖者",
+      en: "6 undergraduates university-wide; sole recipient in the college",
+      zh: "全校仅六位本科生，学院唯一获奖者",
     },
     highlight: true,
   },
@@ -207,12 +207,20 @@ export const honors: HonorEntry[] = [
   {
     year: "2026",
     title: {
-      en: "NBA × AWS BroadcastCode Macau Hackathon — 2nd Place (Silver Award)",
-      zh: "AWS 亚马逊 × NBA BroadcastCode 澳门黑客松 · 亚军（银奖）",
+      en: "NBA × AWS BroadcastCode Macau Hackathon, 2nd Place (Silver Award)",
+      zh: "NBA × AWS BroadcastCode 澳门黑客松，亚军（银奖）",
+    },
+    highlight: true,
+  },
+  {
+    year: "2026",
+    title: {
+      en: "AWS × NBA AI Agent Algorithm Challenge, 3rd Place",
+      zh: "AWS × NBA AI 智能体算法挑战赛，季军",
     },
     detail: {
-      en: "Presented live to Amazon CTO Dr. Werner Vogels & NBA executives",
-      zh: "向 Amazon CTO Dr. Werner Vogels 及 NBA 高管现场路演",
+      en: "AWS Summit Shanghai",
+      zh: "AWS 上海峰会",
     },
     highlight: true,
   },
@@ -223,7 +231,7 @@ export const honors: HonorEntry[] = [
       zh: "计科青年先锋",
     },
     detail: {
-      en: "10 recipients campus-wide, Tongji University",
+      en: "10 campus-wide, Tongji University",
       zh: "全校十位，同济大学",
     },
     highlight: true,
@@ -231,7 +239,7 @@ export const honors: HonorEntry[] = [
   {
     year: "2026",
     title: {
-      en: "TusStar (Qidi) Scholarship",
+      en: "TusStar Scholarship",
       zh: "启迪奖学金",
     },
     detail: { en: "Top 1%, Tongji University", zh: "前 1%，同济大学" },
@@ -240,37 +248,17 @@ export const honors: HonorEntry[] = [
   {
     year: "2026",
     title: {
-      en: "AWS × NBA AI Agent Algorithm Challenge — 3rd Place",
-      zh: "AWS 亚马逊 × NBA AI 智能体算法挑战赛 · 季军",
-    },
-    detail: {
-      en: "AWS Summit Shanghai, advanced to Macau finals",
-      zh: "AWS 上海峰会赛区，晋级澳门总决赛",
+      en: "China College Students' Career Planning Competition, National Silver Award",
+      zh: "全国大学生职业规划大赛，全国银奖",
     },
     highlight: true,
   },
   {
     year: "2026",
     title: {
-      en: "China College Students' Career Planning Competition — National Silver Award",
-      zh: "全国大学生职业规划大赛 · 全国银奖",
+      en: "Xiaohongshu AI Builder, Excellence Award",
+      zh: "小红书 AI Builder，优胜奖",
     },
-    highlight: true,
-  },
-  {
-    year: "2026",
-    title: {
-      en: "Xiaohongshu AI Builder — Excellence Award",
-      zh: "小红书 AI Builder · 优胜奖",
-    },
-  },
-  {
-    year: "2026",
-    title: {
-      en: "Social Activity Scholarship",
-      zh: "社会活动奖学金",
-    },
-    detail: { en: "Tongji University", zh: "同济大学" },
   },
   {
     year: "2025",
@@ -284,43 +272,38 @@ export const honors: HonorEntry[] = [
   {
     year: "2025",
     title: {
-      en: "China International College Students' Innovation Competition — Shanghai Silver Award",
-      zh: "中国国际大学生创新大赛 · 上海市银奖",
+      en: "China International College Students' Innovation Competition, Shanghai Silver Award",
+      zh: "中国国际大学生创新大赛，上海市银奖",
     },
   },
   {
     year: "2025",
     title: {
-      en: "CUMCM (Undergraduate Mathematical Contest in Modeling) — Shanghai Third Prize",
-      zh: "全国大学生数学建模竞赛 · 上海赛区三等奖",
+      en: "Outstanding Student",
+      zh: "优秀学生",
     },
+    detail: { en: "Tongji University", zh: "同济大学" },
   },
   {
-    year: "2025",
+    year: "2024",
     title: {
-      en: "Lanqiao Cup Programming Competition — Shanghai Third Prize",
-      zh: "蓝桥杯程序设计竞赛 · 上海赛区三等奖",
-    },
-  },
-  {
-    year: "2025",
-    title: {
-      en: "Tongji University Outstanding Student & Social Activity Scholarship",
-      zh: "同济大学优秀学生、社会活动奖学金",
+      en: "APMCM Asia-Pacific Mathematical Contest in Modeling, National Second Prize",
+      zh: "APMCM 亚太地区大学生数学建模竞赛，全国二等奖",
     },
   },
   {
     year: "2024",
     title: {
-      en: "APMCM Asia-Pacific Mathematical Contest in Modeling — National Second Prize",
-      zh: "APMCM 亚太地区大学生数学建模竞赛 · 全国二等奖",
+      en: "First-Class Outstanding Student Scholarship",
+      zh: "优秀学生一等奖学金",
     },
+    detail: { en: "Top 5%, Tongji University", zh: "前 5%，同济大学" },
   },
   {
     year: "2024",
     title: {
-      en: "First-Class Outstanding Student Scholarship (Top 5%), Outstanding Student & Social Activity Scholarship",
-      zh: "优秀学生一等奖学金（前 5%）、同济大学优秀学生、社会活动奖学金",
+      en: "Outstanding Student",
+      zh: "优秀学生",
     },
     detail: { en: "Tongji University", zh: "同济大学" },
   },

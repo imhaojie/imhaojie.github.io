@@ -14,13 +14,6 @@ export type Project = {
   };
 };
 
-export type CompactProject = {
-  tag: Bilingual;
-  title: string;
-  repo: string;
-  summary: Bilingual;
-};
-
 export const featuredProjects: Project[] = [
   {
     title: {
@@ -126,18 +119,6 @@ export const featuredProjects: Project[] = [
     image: {
       src: "/assets/voxsprite-app.png",
       alt: "VoxSprite desktop app: sprite roster, stage, and a Do-Re-Mi key row",
-    },
-  },
-];
-
-export const compactProjects: CompactProject[] = [
-  {
-    tag: { en: "C++ · Cocos2d-x", zh: "C++ · Cocos2d-x" },
-    title: "Stardew-Valley",
-    repo: "https://github.com/imhaojie/Stardew-Valley",
-    summary: {
-      en: "Coursework game systems project implementing map scenes, collision detection, character control, inventory, and farming simulation mechanics.",
-      zh: "基于 Cocos2d-x 的游戏系统课程项目，实现地图场景交互、角色控制、碰撞检测、背包系统与农场模拟机制。",
     },
   },
 ];
