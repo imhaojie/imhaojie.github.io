@@ -108,6 +108,7 @@ export const site = {
   },
   links: {
     github: "https://github.com/imhaojie",
+    linkedin: "https://www.linkedin.com/in/huhaojie/",
     githubHandle: "imhaojie",
     profileRepo: "https://github.com/imhaojie/imhaojie",
     siteRepo: "https://github.com/imhaojie/imhaojie.github.io",
