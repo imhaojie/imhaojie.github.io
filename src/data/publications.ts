@@ -44,6 +44,14 @@ export const publicationGroups: PublicationGroup[] = [
           en: "Forty-First AAAI Conference on Artificial Intelligence (AAAI), 2027 · CCF-A",
           zh: "AAAI 2027（CCF-A 类国际顶会录用 · 第一作者）",
         },
+        href: "https://arxiv.org/abs/2612.19935",
+        links: [
+          {
+            label: { en: "Paper", zh: "论文" },
+            href: "https://arxiv.org/abs/2612.19935",
+            kind: "paper",
+          },
+        ],
         image: {
           src: "/assets/keva-framework.jpg",
           alt: "KEVA architecture: spectral-kinematic alignment, motion-prompted queries, and boundary refinement",
