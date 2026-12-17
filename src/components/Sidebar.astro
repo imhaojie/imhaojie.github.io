@@ -73,6 +73,23 @@ const bioLines = site.sidebarBio[lang];
             <span>GitHub</span>
           </a>
         </li>
+        <li>
+          <a
+            href={site.links.xiaohongshu}
+            target="_blank"
+            rel="me noopener noreferrer"
+            aria-label={lang === "zh" ? "小红书" : "Xiaohongshu"}
+          >
+            <img
+              class="author__icon-img"
+              src={site.logos.xiaohongshu.src}
+              alt=""
+              width="18"
+              height="18"
+            />
+            <span>{lang === "zh" ? "小红书" : "Xiaohongshu"}</span>
+          </a>
+        </li>
       </ul>
     </div>
   </div>

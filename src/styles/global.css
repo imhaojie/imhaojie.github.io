@@ -385,6 +385,16 @@ strong {
   color: #007bb6;
 }
 
+.author__urls .author__icon-img {
+  flex: 0 0 auto;
+  width: 1.15em;
+  height: 1.15em;
+  margin-right: 0.55em;
+  border-radius: 3px;
+  object-fit: cover;
+  display: block;
+}
+
 /* --------------------------------------------------------------- headings */
 
 .section-heading {
@@ -783,10 +793,15 @@ strong {
     display: none;
   }
 
-  .author__urls svg {
+  .author__urls svg,
+  .author__urls .author__icon-img {
     width: 1.55rem;
     height: 1.55rem;
     margin-right: 0;
+  }
+
+  .author__urls .author__icon-img {
+    border-radius: 4px;
   }
 }
 

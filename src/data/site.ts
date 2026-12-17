@@ -106,10 +106,12 @@ export const site = {
     sii: { src: "/assets/logos/sii.png", alt: "SII", variant: "seal" as const },
     tongji: { src: "/assets/logos/tongji.png", alt: "Tongji University", variant: "seal" as const },
     xllm: { src: "/assets/logos/xllm.png", alt: "xLLM", variant: "seal" as const },
+    xiaohongshu: { src: "/assets/logos/xiaohongshu.png", alt: "Xiaohongshu", variant: "seal" as const },
   },
   links: {
     github: "https://github.com/imhaojie",
     linkedin: "https://www.linkedin.com/in/huhaojie/",
+    xiaohongshu: "https://xhslink.com/o/9SU8xGusbPU",
     githubHandle: "imhaojie",
     profileRepo: "https://github.com/imhaojie/imhaojie",
     siteRepo: "https://github.com/imhaojie/imhaojie.github.io",
