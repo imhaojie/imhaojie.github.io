@@ -105,6 +105,7 @@ export const site = {
     sjtu: { src: "/assets/logos/sjtu.png", alt: "SJTU", variant: "seal" as const },
     sii: { src: "/assets/logos/sii.png", alt: "SII", variant: "seal" as const },
     tongji: { src: "/assets/logos/tongji.png", alt: "Tongji University", variant: "seal" as const },
+    xllm: { src: "/assets/logos/xllm.png", alt: "xLLM", variant: "seal" as const },
   },
   links: {
     github: "https://github.com/imhaojie",

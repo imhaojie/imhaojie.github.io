@@ -436,6 +436,19 @@ strong {
   margin: 0 0.22em;
 }
 
+.shields-link {
+  text-decoration: none;
+  display: inline-block;
+  vertical-align: -0.22em;
+  margin-left: 0.15em;
+}
+
+.shields-badge {
+  display: block;
+  height: 1.25em;
+  width: auto;
+}
+
 /* ------------------------------------------------------------------ prose */
 
 .about-prose p {
