@@ -277,14 +277,6 @@ export const honors: HonorEntry[] = [
     },
   },
   {
-    year: "2025",
-    title: {
-      en: "Outstanding Student",
-      zh: "优秀学生",
-    },
-    detail: { en: "Tongji University", zh: "同济大学" },
-  },
-  {
     year: "2024",
     title: {
       en: "APMCM Asia-Pacific Mathematical Contest in Modeling, National Second Prize",
@@ -300,7 +292,15 @@ export const honors: HonorEntry[] = [
     detail: { en: "Top 5%, Tongji University", zh: "前 5%，同济大学" },
   },
   {
-    year: "2024",
+    year: "2024–2026",
+    title: {
+      en: "Social Activity Scholarship",
+      zh: "社会活动奖学金",
+    },
+    detail: { en: "Tongji University", zh: "同济大学" },
+  },
+  {
+    year: "2024–2025",
     title: {
       en: "Outstanding Student",
       zh: "优秀学生",
